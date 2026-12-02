@@ -7,6 +7,7 @@ import { usePageContent } from '../hooks/usePageContent';
 import pageDefaults from '../data/pageDefaults';
 import { resolveImageUrl } from '../utils/image';
 import SystemPageBlocks from '../components/SystemPageBlocks';
+import ServicesBand from '../components/ServicesBand';
 
 interface FeaturedArticleData { auto?: string; article_id?: string; section_title?: string; cta_text?: string; fallback_url?: string; }
 interface SimpleBlock { type: string; data: Record<string, string>; }
@@ -86,6 +87,9 @@ export default function Accueil() {
           <ChevronDown size={22} className="animate-bounce" />
         </div>
       </section>
+
+      {/* NOS SERVICES (SAS) */}
+      <ServicesBand />
 
       {/* DERNIERS ARRIVANTS */}
       {(pc.show_latest_animals !== false) && (

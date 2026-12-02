@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronDown, Home } from 'lucide-react';
 import Logo from './Logo';
 import type { AdminPage } from '../types/admin';
 import { SYSTEM_PAGES } from '../types/admin';
@@ -65,6 +65,52 @@ function buildNavItems(): NavItem[] {
     }));
 }
 
+// Entrée « Nos services » : prestations de la SAS, hors pages gérées par l'admin.
+// Insérée juste avant Contact (ou en fin de menu si Contact est masqué).
+const SERVICES_ID = 'services';
+const SAS_NOTE = 'Prestations de SAS Domaine de Fuego (en cours de formation)';
+
+function withServices(items: NavItem[]): NavItem[] {
+  const services: NavItem = { id: SERVICES_ID, to: '/garde-a-domicile', label: 'Nos services', order: 0 };
+  const at = items.findIndex(i => i.id === 'sys-contact');
+  return at === -1 ? [...items, services] : [...items.slice(0, at), services, ...items.slice(at)];
+}
+
+function ServicesDesktop() {
+  return (
+    <div className="relative group">
+      <Link
+        to="/garde-a-domicile"
+        className="flex items-center gap-1.5 px-2.5 py-2 rounded-full text-[15px] font-semibold whitespace-nowrap transition-all duration-200 text-gray-600 hover:text-forest hover:bg-nv-green-light"
+      >
+        Nos services
+        <span className="hidden min-[1400px]:inline text-[10px] font-black uppercase tracking-wider bg-nv-amber text-white rounded-full px-1.5 py-0.5">Nouveau</span>
+        <ChevronDown size={13} className="opacity-60 group-hover:rotate-180 transition-transform duration-200" />
+      </Link>
+      <div className="absolute top-full left-0 hidden group-hover:block group-focus-within:block pt-2 z-50">
+        <div className="bg-white rounded-2xl p-2 w-[340px] border border-gray-100" style={{ boxShadow: '0 8px 40px rgba(0,0,0,0.12)' }}>
+          <Link to="/garde-a-domicile" className="flex items-center gap-3 p-3 rounded-xl hover:bg-nv-green-light transition-colors">
+            <span className="w-11 h-11 rounded-xl bg-nv-green text-white grid place-items-center flex-shrink-0"><Home size={20} /></span>
+            <span className="flex flex-col">
+              <span className="text-[15px] font-extrabold text-forest">Garde à domicile</span>
+              <span className="text-[13px] text-muted">Visites pour chats &amp; NAC · dès 15&nbsp;€ / jour</span>
+            </span>
+          </Link>
+          <div className="flex items-center gap-3 p-3 text-muted">
+            <span className="w-11 h-11 rounded-xl bg-page grid place-items-center flex-shrink-0"><Home size={20} /></span>
+            <span className="flex flex-col flex-1">
+              <span className="text-[15px] font-bold text-forest">Pension</span>
+              <span className="text-[13px]">Ouverture prochaine</span>
+            </span>
+            <span className="text-[10px] font-extrabold uppercase tracking-wider border-2 border-dashed border-[#C9C2B5] rounded-full px-2 py-0.5">Bientôt</span>
+          </div>
+          <p className="mx-3 mt-1 mb-2 pt-2.5 border-t border-gray-100 text-xs text-muted">{SAS_NOTE}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Navbar() {
   const [open, setOpen]             = useState(false);
   const [navItems, setNavItems]     = useState<NavItem[]>(buildNavItems);
@@ -85,7 +131,7 @@ export default function Navbar() {
   }, []);
 
   const linkCls = ({ isActive }: { isActive: boolean }) =>
-    `px-4 py-2 rounded-full text-base font-semibold transition-all duration-200 ${
+    `px-2.5 py-2 rounded-full text-[15px] font-semibold whitespace-nowrap transition-all duration-200 ${
       isActive
         ? 'bg-nv-green text-white shadow-sm'
         : 'text-gray-600 hover:text-forest hover:bg-nv-green-light'
@@ -94,16 +140,16 @@ export default function Navbar() {
   return (
     <>
     <nav className="bg-white/95 backdrop-blur-xl border-b border-gray-200/60 sticky top-0 z-50" style={{ boxShadow: '0 1px 24px rgba(0,0,0,0.07)' }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* ── MOBILE header : 3 colonnes symétriques ── */}
-        <div className="flex lg:hidden items-center h-[64px]">
+        <div className="flex xl:hidden items-center h-[64px]">
           {/* Colonne gauche : spacer = même largeur que le burger */}
           <div className="w-10 flex-shrink-0" />
           {/* Colonne centre : logo centré */}
           <div className="flex-1 flex justify-center">
             <Link to="/" onClick={() => setOpen(false)}>
-              <Logo />
+              <Logo className="[&_img]:h-8" />
             </Link>
           </div>
           {/* Colonne droite : burger */}
@@ -117,22 +163,24 @@ export default function Navbar() {
         </div>
 
         {/* ── DESKTOP header ── */}
-        <div className="hidden lg:flex items-center justify-between h-[80px] gap-6">
+        <div className="hidden xl:flex items-center justify-between h-[80px] gap-5">
 
           <Link to="/" onClick={() => setOpen(false)} className="flex-shrink-0">
-            <Logo />
+            <Logo className="[&_img]:h-10" />
           </Link>
 
           {/* Desktop nav */}
-          <div className="flex flex-1 justify-center items-center gap-2">
-            {navItems.map(item =>
-              item.children?.length ? (
+          <div className="flex flex-1 justify-center items-center gap-0.5">
+            {withServices(navItems).map(item =>
+              item.id === SERVICES_ID ? (
+                <ServicesDesktop key={item.id} />
+              ) : item.children?.length ? (
                 <div key={item.id} className="relative group">
                   <NavLink
                     to={item.to}
                     end={item.to === '/'}
                     className={({ isActive }) =>
-                      `flex items-center gap-1 px-4 py-2 rounded-full text-base font-semibold transition-all duration-200 ${
+                      `flex items-center gap-1 px-2.5 py-2 rounded-full text-[15px] font-semibold whitespace-nowrap transition-all duration-200 ${
                         isActive ? 'bg-nv-green text-white shadow-sm' : 'text-gray-600 hover:text-forest hover:bg-nv-green-light'
                       }`
                     }
@@ -178,11 +226,43 @@ export default function Navbar() {
 
       {/* ── Mobile menu déroulant ── */}
       {open && (
-        <div className="lg:hidden border-t border-gray-200/60 bg-white max-h-[calc(100vh-64px)] overflow-y-auto">
+        <div className="xl:hidden border-t border-gray-200/60 bg-white max-h-[calc(100vh-64px)] overflow-y-auto">
           <div className="px-4 py-4 space-y-1">
-            {navItems.map(item => (
+            {withServices(navItems).map(item => (
               <div key={item.id}>
-                {item.children?.length ? (
+                {item.id === SERVICES_ID ? (
+                  <>
+                    <button
+                      onClick={() => setMobileOpen(mobileOpen === item.id ? null : item.id)}
+                      className="w-full flex items-center justify-between px-4 py-3 rounded-full text-sm font-semibold text-gray-600 hover:bg-nv-green-light/50 transition-colors"
+                    >
+                      <span className="flex items-center gap-2">
+                        {item.label}
+                        <span className="text-[10px] font-black uppercase tracking-wider bg-nv-amber text-white rounded-full px-1.5 py-0.5">Nouveau</span>
+                      </span>
+                      <ChevronDown
+                        size={15}
+                        className={`text-gray-400 transition-transform duration-150 ${mobileOpen === item.id ? 'rotate-180' : ''}`}
+                      />
+                    </button>
+                    {mobileOpen === item.id && (
+                      <div className="ml-4 space-y-0.5 mt-0.5 mb-1">
+                        <Link
+                          to="/garde-a-domicile"
+                          onClick={() => setOpen(false)}
+                          className="block px-4 py-2.5 rounded-full text-sm text-gray-600 hover:bg-nv-green-light/40 transition-colors"
+                        >
+                          Garde à domicile
+                        </Link>
+                        <div className="flex items-center justify-between px-4 py-2.5 text-sm text-muted">
+                          Pension
+                          <span className="text-[10px] font-extrabold uppercase tracking-wider border-2 border-dashed border-[#C9C2B5] rounded-full px-2 py-0.5">Bientôt</span>
+                        </div>
+                        <p className="px-4 pt-1 pb-2 text-xs text-muted">{SAS_NOTE}</p>
+                      </div>
+                    )}
+                  </>
+                ) : item.children?.length ? (
                   <>
                     <button
                       onClick={() => setMobileOpen(mobileOpen === item.id ? null : item.id)}

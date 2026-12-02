@@ -81,10 +81,10 @@ function ServicesDesktop() {
     <div className="relative group">
       <Link
         to="/garde-a-domicile"
-        className="flex items-center gap-1.5 px-2.5 py-2 rounded-full text-[15px] font-semibold whitespace-nowrap transition-all duration-200 text-gray-600 hover:text-forest hover:bg-nv-green-light"
+        className="flex items-center gap-1.5 px-3 py-2 rounded-full text-[15px] font-semibold whitespace-nowrap transition-all duration-200 text-gray-600 hover:text-forest hover:bg-nv-green-light"
       >
         Nos services
-        <span className="hidden min-[1400px]:inline text-[10px] font-black uppercase tracking-wider bg-nv-amber text-white rounded-full px-1.5 py-0.5">Nouveau</span>
+        <span className="inline text-[10px] font-black uppercase tracking-wider bg-nv-amber text-white rounded-full px-1.5 py-0.5">Nouveau</span>
         <ChevronDown size={13} className="opacity-60 group-hover:rotate-180 transition-transform duration-200" />
       </Link>
       <div className="absolute top-full left-0 hidden group-hover:block group-focus-within:block pt-2 z-50">
@@ -131,7 +131,7 @@ export default function Navbar() {
   }, []);
 
   const linkCls = ({ isActive }: { isActive: boolean }) =>
-    `px-2.5 py-2 rounded-full text-[15px] font-semibold whitespace-nowrap transition-all duration-200 ${
+    `px-3 py-2 rounded-full text-[15px] font-semibold whitespace-nowrap transition-all duration-200 ${
       isActive
         ? 'bg-nv-green text-white shadow-sm'
         : 'text-gray-600 hover:text-forest hover:bg-nv-green-light'
@@ -166,11 +166,11 @@ export default function Navbar() {
         <div className="hidden xl:flex items-center justify-between h-[80px] gap-5">
 
           <Link to="/" onClick={() => setOpen(false)} className="flex-shrink-0">
-            <Logo className="[&_img]:h-10" />
+            <Logo className="[&_img]:h-11" />
           </Link>
 
           {/* Desktop nav */}
-          <div className="flex flex-1 justify-center items-center gap-0.5">
+          <div className="flex flex-1 justify-center items-center gap-1">
             {withServices(navItems).map(item =>
               item.id === SERVICES_ID ? (
                 <ServicesDesktop key={item.id} />
@@ -180,7 +180,7 @@ export default function Navbar() {
                     to={item.to}
                     end={item.to === '/'}
                     className={({ isActive }) =>
-                      `flex items-center gap-1 px-2.5 py-2 rounded-full text-[15px] font-semibold whitespace-nowrap transition-all duration-200 ${
+                      `flex items-center gap-1 px-3 py-2 rounded-full text-[15px] font-semibold whitespace-nowrap transition-all duration-200 ${
                         isActive ? 'bg-nv-green text-white shadow-sm' : 'text-gray-600 hover:text-forest hover:bg-nv-green-light'
                       }`
                     }

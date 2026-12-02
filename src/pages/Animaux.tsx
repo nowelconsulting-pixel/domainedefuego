@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
-import { SlidersHorizontal, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { SlidersHorizontal, X, ChevronRight } from 'lucide-react';
 import AnimalCard from '../components/AnimalCard';
 import { useAnimaux } from '../hooks/useData';
 import { usePageContent } from '../hooks/usePageContent';
@@ -204,6 +205,14 @@ export default function Animaux() {
       )}
 
       <SystemPageBlocks pageId="sys-animaux" />
+
+      {/* CTA famille d'accueil — même bandeau qu'en bas de la page Adopter */}
+      <div className="bg-nv-green py-14 text-center">
+        <Link to="/famille-accueil"
+          className="bg-white text-nv-green hover:bg-nv-green-light font-semibold px-10 py-4 rounded-xl inline-flex items-center gap-2 transition-colors">
+          Devenir famille d'accueil <ChevronRight size={20} />
+        </Link>
+      </div>
     </div>
   );
 }

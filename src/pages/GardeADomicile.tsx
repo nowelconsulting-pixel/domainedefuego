@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import ZoneMap from '../components/ZoneMap';
+import Navbar from '../components/Navbar';
 import './garde-a-domicile.css';
 
 // Landing commerciale autonome (hors Layout) : header et footer propres.
@@ -164,14 +165,10 @@ export default function GardeADomicile() {
   }, []);
 
   return (
+    <>
+    {/* Menu du site, hors de .gad pour que les styles de la landing ne s'y appliquent pas */}
+    <Navbar floatingDon={false} />
     <div className="gad">
-      <header>
-        <div className="wrap">
-          <a href="#top" className="brand"><img src="/logo_transparent.png" alt="Domaine de Fuego" /><span className="brand-tag">Visites à domicile</span></a>
-          <Cta arrow={false}>Demander une visite</Cta>
-        </div>
-      </header>
-
       <main id="top">
 
         {/* ═══ 1. HERO ═══ */}
@@ -397,5 +394,6 @@ export default function GardeADomicile() {
         <Cta arrow={false}>Demander une visite</Cta>
       </div>
     </div>
+    </>
   );
 }

@@ -88,7 +88,7 @@ export default function Accueil() {
         </div>
       </section>
 
-      {/* NOS SERVICES (SAS) */}
+      {/* NOS SERVICES */}
       <ServicesBand />
 
       {/* DERNIERS ARRIVANTS */}

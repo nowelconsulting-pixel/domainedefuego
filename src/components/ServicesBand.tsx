@@ -1,21 +1,16 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Home } from 'lucide-react';
 
-// Bandeau « Nos services » de l'accueil : prestations de la SAS, distinctes de l'association.
+// Bandeau « Nos services » de l'accueil.
 export default function ServicesBand() {
   return (
     <section className="bg-page py-20" aria-labelledby="services-title">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
-          <div>
-            <p className="text-nv-teal-text text-[11px] font-extrabold uppercase tracking-widest mb-3">Nos services</p>
-            <h2 id="services-title" className="text-3xl md:text-4xl font-black text-forest leading-tight">
-              Prendre soin de votre animal,<br className="hidden sm:block" /> même quand vous êtes absent.
-            </h2>
-          </div>
-          <p className="text-sm text-muted md:max-w-xs md:text-right">
-            Prestations proposées par SAS Domaine de Fuego (en cours de formation).
-          </p>
+        <div className="mb-10">
+          <p className="text-nv-teal-text text-[11px] font-extrabold uppercase tracking-widest mb-3">Nos services</p>
+          <h2 id="services-title" className="text-3xl md:text-4xl font-black text-forest leading-tight">
+            Prendre soin de votre animal,<br className="hidden sm:block" /> même quand vous êtes absent.
+          </h2>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">

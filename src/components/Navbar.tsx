@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, ChevronDown, Home } from 'lucide-react';
 import Logo from './Logo';
 import type { AdminPage } from '../types/admin';
@@ -65,10 +65,10 @@ function buildNavItems(): NavItem[] {
     }));
 }
 
-// Entrée « Nos services » : prestations de la SAS, hors pages gérées par l'admin.
+// Entrée « Nos services » : un libellé qui ouvre un sous-menu, pas un lien.
 // Insérée juste avant Contact (ou en fin de menu si Contact est masqué).
 const SERVICES_ID = 'services';
-const SAS_NOTE = 'Prestations de SAS Domaine de Fuego (en cours de formation)';
+const SERVICES_PATHS = ['/garde-a-domicile'];
 
 function withServices(items: NavItem[]): NavItem[] {
   const services: NavItem = { id: SERVICES_ID, to: '/garde-a-domicile', label: 'Nos services', order: 0 };
@@ -76,17 +76,20 @@ function withServices(items: NavItem[]): NavItem[] {
   return at === -1 ? [...items, services] : [...items.slice(0, at), services, ...items.slice(at)];
 }
 
-function ServicesDesktop() {
+function ServicesDesktop({ active }: { active: boolean }) {
   return (
     <div className="relative group">
-      <Link
-        to="/garde-a-domicile"
-        className="flex items-center gap-1.5 px-3 py-2 rounded-full text-[15px] font-semibold whitespace-nowrap transition-all duration-200 text-gray-600 hover:text-forest hover:bg-nv-green-light"
+      <button
+        type="button"
+        aria-haspopup="true"
+        className={`flex items-center gap-1.5 px-3 py-2 rounded-full text-[15px] font-semibold whitespace-nowrap transition-all duration-200 cursor-default ${
+          active ? 'bg-nv-green text-white shadow-sm' : 'text-gray-600 hover:text-forest hover:bg-nv-green-light'
+        }`}
       >
         Nos services
         <span className="inline text-[10px] font-black uppercase tracking-wider bg-nv-amber text-white rounded-full px-1.5 py-0.5">Nouveau</span>
         <ChevronDown size={13} className="opacity-60 group-hover:rotate-180 transition-transform duration-200" />
-      </Link>
+      </button>
       <div className="absolute top-full left-0 hidden group-hover:block group-focus-within:block pt-2 z-50">
         <div className="bg-white rounded-2xl p-2 w-[340px] border border-gray-100" style={{ boxShadow: '0 8px 40px rgba(0,0,0,0.12)' }}>
           <Link to="/garde-a-domicile" className="flex items-center gap-3 p-3 rounded-xl hover:bg-nv-green-light transition-colors">
@@ -104,14 +107,15 @@ function ServicesDesktop() {
             </span>
             <span className="text-[10px] font-extrabold uppercase tracking-wider border-2 border-dashed border-[#C9C2B5] rounded-full px-2 py-0.5">Bientôt</span>
           </div>
-          <p className="mx-3 mt-1 mb-2 pt-2.5 border-t border-gray-100 text-xs text-muted">{SAS_NOTE}</p>
         </div>
       </div>
     </div>
   );
 }
 
-export default function Navbar() {
+export default function Navbar({ floatingDon = true }: { floatingDon?: boolean }) {
+  const { pathname } = useLocation();
+  const onServices = SERVICES_PATHS.some(p => pathname.startsWith(p));
   const [open, setOpen]             = useState(false);
   const [navItems, setNavItems]     = useState<NavItem[]>(buildNavItems);
   const [mobileOpen, setMobileOpen] = useState<string | null>(null);
@@ -173,7 +177,7 @@ export default function Navbar() {
           <div className="flex flex-1 justify-center items-center gap-1">
             {withServices(navItems).map(item =>
               item.id === SERVICES_ID ? (
-                <ServicesDesktop key={item.id} />
+                <ServicesDesktop key={item.id} active={onServices} />
               ) : item.children?.length ? (
                 <div key={item.id} className="relative group">
                   <NavLink
@@ -258,7 +262,6 @@ export default function Navbar() {
                           Pension
                           <span className="text-[10px] font-extrabold uppercase tracking-wider border-2 border-dashed border-[#C9C2B5] rounded-full px-2 py-0.5">Bientôt</span>
                         </div>
-                        <p className="px-4 pt-1 pb-2 text-xs text-muted">{SAS_NOTE}</p>
                       </div>
                     )}
                   </>
@@ -330,13 +333,13 @@ export default function Navbar() {
         </div>
       )}
     </nav>
-    <Link
+    {floatingDon && <Link
       to="/faire-un-don"
       className={`btn-don md:hidden fixed bottom-5 right-5 z-50 shadow-xl transition-all duration-300 ${scrolled ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}`}
       style={{ borderRadius: '9999px' }}
     >
       Faire un don ♥
-    </Link>
+    </Link>}
     </>
   );
 }
